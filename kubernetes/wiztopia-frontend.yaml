@@ -1,7 +1,7 @@
 ---
 # GKE re-target of the shipped frontend manifest. Diffs from upstream:
 #   - Service type NodePort (was ClusterIP) -- the GCE Ingress load-balances to node ports.
-#   - image is the __FRONTEND_IMAGE__ tag the LEARNER builds, scans and pushes in challenge 2; setup
+#   - image is the us-central1-docker.pkg.dev/p-mjh1dkgbigjn-0/wizcraft-app-3f42c7/wiztopia-toystore@sha256:f31cd571d198de2ab880cde30e2ec0067802af4c6843abe2674e3842da256ec0 tag the LEARNER builds, scans and pushes in challenge 2; setup
 #     renders the registry path but never builds it, so the digest that ends up running is the
 #     learner's. This is the vulnerable image (next 16.0.6) the admission gate blocks in challenge 3.
 # The elevated ClusterRole/binding is kept verbatim from the app: it is a real over-privileged RBAC
@@ -33,7 +33,7 @@ spec:
       serviceAccountName: wiztopia-db-sa
       containers:
       - name: wiztopia-toystore
-        image: "__FRONTEND_IMAGE__"
+        image: "us-central1-docker.pkg.dev/p-mjh1dkgbigjn-0/wizcraft-app-3f42c7/wiztopia-toystore@sha256:f31cd571d198de2ab880cde30e2ec0067802af4c6843abe2674e3842da256ec0"
         imagePullPolicy: Always
         ports:
         - containerPort: 3000
